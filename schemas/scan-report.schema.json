@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cladersandbox.local/schemas/scan-report.schema.json",
+  "title": "CladerScanReport",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "session_id",
+    "target_path",
+    "target_kind",
+    "started_at",
+    "duration_ms",
+    "verdict",
+    "score",
+    "categories",
+    "plain_english_summary",
+    "files",
+    "events",
+    "mitre_techniques",
+    "iocs"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "session_id": { "type": "string" },
+    "target_path": { "type": "string" },
+    "target_kind": { "type": "string", "enum": ["file", "folder", "multi"] },
+    "entrypoint": { "type": ["string", "null"] },
+    "started_at": { "type": "string" },
+    "duration_ms": { "type": "integer", "minimum": 0 },
+    "verdict": {
+      "type": "string",
+      "enum": ["CLEAN", "SUSPICIOUS", "LIKELY_MALICIOUS", "CONFIRMED_MALICIOUS"]
+    },
+    "score": { "type": "integer", "minimum": 0, "maximum": 100 },
+    "categories": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "plain_english_summary": { "type": "string" },
+    "files": { "type": "array" },
+    "processes": { "type": "array" },
+    "scripts": { "type": "array" },
+    "network": { "type": "array" },
+    "vfs_changes": { "type": "array" },
+    "registry_changes": { "type": "array" },
+    "memory_findings": { "type": "array" },
+    "events": { "type": "array" },
+    "mitre_techniques": { "type": "array" },
+    "iocs": { "type": "object" }
+  }
+}

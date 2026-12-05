@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cladersandbox.local/schemas/telemetry-event.schema.json",
+  "title": "CladerTelemetryEvent",
+  "type": "object",
+  "required": ["id", "session_id", "timestamp_ms", "pid", "process_name", "category", "severity", "summary"],
+  "properties": {
+    "id": { "type": "integer", "minimum": 1 },
+    "session_id": { "type": "string" },
+    "timestamp_ms": { "type": "integer", "minimum": 0 },
+    "pid": { "type": "integer", "minimum": 0 },
+    "ppid": { "type": "integer", "minimum": 0 },
+    "process_name": { "type": "string" },
+    "category": {
+      "type": "string",
+      "enum": ["PROCESS", "FILE", "REGISTRY", "NETWORK", "POWERSHELL", "MEMORY", "CANARY", "INJECTION", "ROOTKIT", "SURVEILLANCE", "STATIC", "SYSTEM"]
+    },
+    "severity": {
+      "type": "string",
+      "enum": ["INFO", "LOW", "MEDIUM", "HIGH", "CRITICAL"]
+    },
+    "api": { "type": "string" },
+    "summary": { "type": "string" },
+    "mitre_id": { "type": ["string", "null"] },
+    "relative_file": { "type": ["string", "null"] },
+    "blocked": { "type": "boolean" },
+    "details": { "type": "object" }
+  }
+}

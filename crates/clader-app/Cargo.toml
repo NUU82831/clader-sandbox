@@ -1,0 +1,24 @@
+[package]
+name = "clader-app"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "CladerSandbox"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+clader-common = { path = "../clader-common" }
+clader-engine = { path = "../clader-engine" }
+clader-cli = { path = "../clader-cli" }
+clader-telemetry = { path = "../clader-telemetry" }
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+tauri = { version = "2", features = ["custom-protocol"] }
+tauri-plugin-dialog = "2"
+windows-sys.workspace = true

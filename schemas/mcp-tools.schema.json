@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CladerMcpTools",
+  "tools": [
+    {
+      "name": "sandbox_detonate",
+      "description": "Detonate any file or entire folder inside Clader Sandbox's zero-VM containment chamber and return verdict, threat score, plain-English summary, per-file highlights, and top IOCs.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["target_path"],
+        "properties": {
+          "target_path": { "type": "string" },
+          "entrypoint": { "type": ["string", "null"] },
+          "timeout_sec": { "type": "integer", "minimum": 1, "maximum": 300, "default": 30 },
+          "mode": { "type": "string", "enum": ["full", "static_only"], "default": "full" }
+        }
+      }
+    },
+    {
+      "name": "sandbox_static_analyze",
+      "description": "Instant pre-execution static analysis, recursive folder/archive inspection, YARA-X scanning, and multi-pass script deobfuscation.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["target_path"],
+        "properties": {
+          "target_path": { "type": "string" },
+          "recursive": { "type": "boolean", "default": true }
+        }
+      }
+    },
+    {
+      "name": "sandbox_get_events",
+      "description": "Query live or completed telemetry events for a sandbox session.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["session_id"],
+        "properties": {
+          "session_id": { "type": "string" },
+          "category": { "type": ["string", "null"] },
+          "min_severity": { "type": ["string", "null"], "enum": ["INFO", "LOW", "MEDIUM", "HIGH", "CRITICAL", null] },
+          "limit": { "type": "integer", "minimum": 1, "maximum": 5000, "default": 200 }
+        }
+      }
+    },
+    {
+      "name": "sandbox_get_scripts",
+      "description": "Retrieve captured and deobfuscated PowerShell, AMSI, and command-line payloads from a session.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["session_id"],
+        "properties": { "session_id": { "type": "string" } }
+      }
+    },
+    {
+      "name": "sandbox_get_network",
+      "description": "Retrieve intercepted DNS queries, HTTP/HTTPS requests, C2 beacons, and webhook URLs from a session.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["session_id"],
+        "properties": { "session_id": { "type": "string" } }
+      }
+    },
+    {
+      "name": "sandbox_dump_memory_iocs",
+      "description": "Retrieve unpacked memory regions, YARA hits, and extracted strings/configs from a session.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["session_id"],
+        "properties": { "session_id": { "type": "string" } }
+      }
+    },
+    {
+      "name": "sandbox_export_report",
+      "description": "Export a completed session report in json, markdown, or sarif format.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["session_id", "format"],
+        "properties": {
+          "session_id": { "type": "string" },
+          "format": { "type": "string", "enum": ["json", "markdown", "sarif"] }
+        }
+      }
+    },
+    {
+      "name": "sandbox_shred_session",
+      "description": "Immediately terminate any remaining session processes and securely wipe the ephemeral VFS, registry hive, and temporary artifacts.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["session_id"],
+        "properties": { "session_id": { "type": "string" } }
+      }
+    }
+  ]
+}

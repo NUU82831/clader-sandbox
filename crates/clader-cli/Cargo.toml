@@ -1,0 +1,22 @@
+[package]
+name = "clader-cli"
+version.workspace = true
+edition.workspace = true
+
+[lib]
+name = "clader_cli"
+path = "src/lib.rs"
+
+[[bin]]
+name = "clader-cli"
+path = "src/main.rs"
+
+[dependencies]
+clader-common = { path = "../clader-common" }
+clader-engine = { path = "../clader-engine" }
+clader-static = { path = "../clader-static" }
+anyhow.workspace = true
+clap.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
